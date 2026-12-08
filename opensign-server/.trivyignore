@@ -15,7 +15,8 @@
 # reproducibility.
 #
 # The fixable CRITICAL findings in this image are tar (CVE-2026-59873, in the
-# npm CLI's bundled tree). OpenSign v3.0.0 bumped proxy-addr / @grpc/grpc-js /
+# npm CLI's bundled tree), cross-spawn (CVE-2026-137199, Windows-only) and
+# websocket-driver (CVE-2026-140004, @firebase/database's outbound client). OpenSign v3.0.0 bumped proxy-addr / @grpc/grpc-js /
 # axios / sharp / undici / js-yaml / multer past their advisories, so those
 # ids were pruned on 2026-11-02 (the old lodash / marked / minimist /
 # underscore ones went on 2026-10-10).
@@ -38,6 +39,14 @@ CVE-2026-102278
 CVE-2026-13149
 CVE-2026-14257
 CVE-2026-69152
+
+# cross-spawn 7.0.6 (also in the app tree: @posthog/core + eslint/nyc dev
+# tooling) -- command/argument
+# injection when spawning on *Windows* only (batch-file routing, backslash
+# quoting); not reachable in this Linux image. CVE-2026-137199 is CRITICAL.
+CVE-2026-137197
+CVE-2026-137198
+CVE-2026-137199
 
 # glob 10.4.5
 CVE-2025-64756
@@ -66,6 +75,22 @@ CVE-2026-31802
 CVE-2026-59873
 CVE-2026-59874
 CVE-2026-73566
+# (2026-12-08: node-tar 8.0.0 advisory batch -- path/symlink containment
+# bypasses, PAX header parsing, decompression memory/CPU exhaustion on
+# crafted archives. The npm CLI only extracts registry tarballs; nothing in
+# the running app feeds it archives.)
+CVE-2026-140229
+CVE-2026-140230
+CVE-2026-140231
+CVE-2026-140234
+CVE-2026-140236
+CVE-2026-140238
+CVE-2026-140239
+CVE-2026-140240
+CVE-2026-140242
+CVE-2026-140244
+CVE-2026-140246
+CVE-2026-140247
 
 # --- apps/OpenSignServer dependency tree (OpenSign v3.0.0) -------------------
 # Pinned by upstream's package-lock.json (or resolved by its plain
@@ -98,3 +123,39 @@ CVE-2026-119190
 # complexity)
 CVE-2026-90776
 GHSA-v53p-9fqp-m79j
+
+# --- added 2026-12-08 (OpenSign v3.3.1; lockfile unchanged since v3.3.0) ----
+# minimatch 11.0.4 (devDependencies only: glob / nodemon / test-exclude under
+# eslint, nodemon, nyc -- present because upstream's plain `npm install` keeps
+# dev deps; quadratic compile time on long wildcard patterns, never fed
+# untrusted globs at runtime)
+CVE-2026-140008
+
+# tar 7.5.22 (devDependency only: mongodb-runner ->
+# @mongodb-js/mongodb-downloader; never loaded by index.js). Shares the
+# npm-CLI tar ids above, plus these (7.5.x-range ones):
+CVE-2026-140235
+CVE-2026-140241
+CVE-2026-140245
+CVE-2026-140248
+CVE-2026-140249
+CVE-2026-140250
+CVE-2026-140251
+CVE-2026-140252
+
+# websocket-driver 0.7.5 (@firebase/database -> faye-websocket: the Firebase
+# Realtime DB client's *outbound* connection; the API serves no websocket
+# endpoint through it). Parser/handshake/memory issues; CVE-2026-140004
+# (draft75/76 parser) is CRITICAL. Fix needs a firebase bump upstream.
+CVE-2026-140000
+CVE-2026-140001
+CVE-2026-140002
+CVE-2026-140003
+CVE-2026-140004
+CVE-2026-140005
+CVE-2026-144302
+CVE-2026-144303
+
+# ws 8.22.1 (root dependency + parse / parse-server; Ping-flood DoS from a
+# malicious peer, fixed in 8.23.0 -- waiting on an upstream bump)
+CVE-2026-140009

@@ -33,6 +33,13 @@ CVE-2026-13149
 CVE-2026-14257
 CVE-2026-69152
 
+# cross-spawn 7.0.6 (also in the app tree via eslint, dev tooling) -- command/argument
+# injection when spawning on *Windows* only (batch-file routing, backslash
+# quoting); not reachable in this Linux image. CVE-2026-137199 is CRITICAL.
+CVE-2026-137197
+CVE-2026-137198
+CVE-2026-137199
+
 # glob 10.4.5
 CVE-2025-64756
 
@@ -60,6 +67,22 @@ CVE-2026-31802
 CVE-2026-59873
 CVE-2026-59874
 CVE-2026-73566
+# (2026-12-08: node-tar 8.0.0 advisory batch -- path/symlink containment
+# bypasses, PAX header parsing, decompression memory/CPU exhaustion on
+# crafted archives. The npm CLI only extracts registry tarballs; nothing in
+# the running app feeds it archives.)
+CVE-2026-140229
+CVE-2026-140230
+CVE-2026-140231
+CVE-2026-140234
+CVE-2026-140236
+CVE-2026-140238
+CVE-2026-140239
+CVE-2026-140240
+CVE-2026-140242
+CVE-2026-140244
+CVE-2026-140246
+CVE-2026-140247
 
 # --- apps/OpenSign (React/Vite SPA) dependency tree (OpenSign v3.1.0) -------
 # OpenSign v3.x bumped axios / fast-uri / undici / js-yaml / shell-quote /
@@ -69,6 +92,20 @@ CVE-2026-73566
 # (@eid-easy/eideasy-widget transitive -- the eID signing widget bundles Vue;
 # XSS via iframe srcdoc sanitization in translated messages)
 CVE-2026-118257
+# 11.4.18 / @intlify/shared 11.4.14 (2026-12-08, OpenSign v3.3.1):
+# sanitizeTranslatedHtml bypasses, fixed in 11.4.19
+CVE-2026-144407
+CVE-2026-144408
 
 # follow-redirects 1.16.1 (axios transitive; cross-origin info disclosure)
 CVE-2026-116689
+
+# --- added 2026-12-08 (OpenSign v3.3.1; lockfile unchanged since v3.3.0) ----
+# dompurify 3.4.17 (root dependency; SAFE_FOR_TEMPLATES sanitize() can return
+# attacker-controlled template markup, fixed in 3.5.0 -- waiting on an
+# upstream bump)
+CVE-2026-144292
+
+# ws 8.22.1 (parse SDK transitive; Ping-flood DoS from a malicious peer,
+# fixed in 8.23.0)
+CVE-2026-140009
